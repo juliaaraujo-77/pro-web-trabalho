@@ -1,0 +1,161 @@
+:root{
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #f1f2f5;
+  --muted: #94a3b8;
+  --brand: #22d3ee;
+  --brand-2:#38bdf8;
+  --accent:#a78bfa;
+  --ring:#22d3ee80;
+}
+/* conjunto de variáveis adicionadas para padronizar a paleta de cores do site */
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin:0; padding:0;
+  background: radial-gradient(1200px 800px at 10% -10%, #070707, var(--bg));
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh; /* para ocupar a altura da tela */
+  background: url("imagem/imagem-fundo.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+html::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.836), rgba(0, 0, 0, 0.753)), 
+    url("img/capa-fundo.jpg") no-repeat center center / cover;
+  z-index: -1;
+}
+/* adicionado para deixar o background mais escuro e assim traazer mais contraste para o site, facilitando a leitura, e para evitar de ter que alterar a foto manualmente em algum software de edição de foto, onde levaria mais tempo e poderia alterar a qualidade da imagem */
+
+a{ color: var(--brand); text-decoration: none; }
+a:hover{ color: var(--brand-2); }
+
+.container{
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 3rem;
+}
+
+.header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: linear-gradient(180deg, #0d0d1f, rgba(9, 15, 26, 0.85));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #1f2937;
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between;
+  gap: 1rem;
+  padding: .75rem 1.25rem;
+}
+.brand{
+  display:flex; align-items:center; gap:.6rem;
+  font-weight: 700; letter-spacing:.3px;
+}
+.brand .logo{
+  width: 36px; height:36px;
+  border-radius: 999px;
+  background: conic-gradient(from 200deg, var(--brand), var(--accent));
+  box-shadow: 0 0 0 3px #0b1020, 0 8px 24px rgba(0,0,0,.35);
+}
+.menu{ display:flex; gap:.25rem; flex-wrap: wrap; }
+.menu a{
+  padding:.5rem .9rem;
+  border-radius: 999px;
+  color: var(--text);
+  border: 1px solid transparent;
+}
+.menu a:hover{
+  background:#0b1220;
+  border-color:#1f2937;
+}
+.menu a.active{ 
+  background: #0b1220;
+  border-color: #1f2937;
+  color: white;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+.grid{
+  display:grid; gap:1rem;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.card{
+  background: rgba(17, 24, 39, 0.938);
+  border:1px solid #1f2937c7;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+.card h2{ margin:.2rem 0 .6rem; letter-spacing:.3px; }
+.card p{ color: var(--muted); }
+.lead{ font-size:1.05rem; color:#eaf2ff; }
+.badge{
+  display:inline-block; padding:.25rem .6rem; border-radius:999px;
+  border:1px solid #ccd1d8; background:#0b1220; color:#cbd5e1; font-size:.85rem;
+  margin:.15rem .25rem .15rem 0;
+}
+
+form{
+  display:grid; gap:.8rem; max-width:640px;
+}
+label{ font-weight:600; }
+input, textarea{
+  width:100%;
+  padding:.85rem 1rem;
+  border-radius: 12px;
+  border:1px solid #1f2937;
+  background:#0b1220; color:var(--text);
+}
+input:focus, textarea:focus{
+  outline:none; box-shadow:0 0 0 3px var(--ring); border-color: var(--brand);
+}
+textarea{ min-height: 160px; resize: vertical; }
+.button{
+  display:inline-block; padding:.8rem 1.1rem; border-radius:12px; border:1px solid #1f2937;
+  background: linear-gradient(135deg, var(--brand), var(--accent));
+  color:#070713; font-weight:700;
+  cursor:pointer;
+}
+.button:hover{ filter: brightness(1.05); }
+.button:active{ transform: translateY(1px); }
+
+footer{
+  border-top:1px solid #242222;
+  margin-top:2rem; padding:1.25rem; color:var(--muted); font-size:.95rem;
+}
+
+@media (max-width: 720px){
+  .nav{ flex-direction: column; align-items: stretch; gap:.6rem; }
+  .menu{ justify-content: space-between; }
+}
+
+/* Adição de efeito suave em botões e links */
+button, a {
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+
+.sobre-mim-conteudo {
+  display: flex;
+  align-items: center;   /* adcionado para deixar imagem e texto na mesma linha */
+  gap: 20px;             
+}
+
+.foto-sobre {
+  width: 150px; 
+  border-radius: 50%;    /* para deixar a borda arredondada */
+  object-fit: cover; 
+  border: 4px solid #22d3eeb4   
+}
